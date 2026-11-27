@@ -25,7 +25,7 @@ export function initializeSimulation(createPanel) {
     window.addEventListener('pagehide', () => observer.disconnect(), {once: true});
     createPanel('', '#poris-arch-panel', {
       compact: true,
-      modelXml: JSON.parse(document.getElementById('poris-arch-model').textContent),
+      modelData: JSON.parse(document.getElementById('poris-arch-model').textContent),
       initialState: JSON.parse(document.getElementById('poris-arch-state').textContent),
       commitUrl: root.dataset.commitUrl, csrfToken: root.dataset.csrfToken,
       onCommit: result => {

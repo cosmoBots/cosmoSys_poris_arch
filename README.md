@@ -76,7 +76,7 @@ trajectories are not included.
 ## Installation and scope
 
 Depends on cosmoSys >=0.2.12, Architecture >=0.1.10 and PORIS
->=0.2.10. Install under `plugins/cosmosys_zzporis_arch` so it loads after
+>=0.2.11. Install under `plugins/cosmosys_zzporis_arch` so it loads after
 its dependencies; the plugin ID is `cosmosys_poris_arch`.
 After migrating its dependencies, run:
 

@@ -14,7 +14,7 @@
     <p role="status" data-simulation-status>Esperando al visor CAD…</p>
   </div>
 <% end %>
-<script type="application/json" id="poris-arch-model"><%= raw json_escape(@model_xml.to_json) %></script>
+<script type="application/json" id="poris-arch-model"><%= raw json_escape(@model_data.to_json) %></script>
 <script type="application/json" id="poris-arch-state"><%= raw json_escape(@runtime_state.to_json) %></script>
 <h3>Correspondencias</h3>
 <table class="list"><thead><tr><th>Parámetro</th><th>Grado de libertad</th><th>Conversión CAD = m × x + h</th><th></th></tr></thead><tbody>

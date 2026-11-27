@@ -33,7 +33,7 @@ module CosmosysPorisArch
       store = CosmosysPoris::RuntimeSessionStore.new(session, user: User.current).read
       runtime.restore(store.fetch(@binding.system.project_id.to_s, []))
       @runtime_state = runtime.state
-      @model_xml = CosmosysPoris::ModelXmlExporter.new(@binding.system.project, user: User.current, scope: 'node_down', issue: @binding.system).render
+      @model_data = CosmosysPoris::ModelDefinition.new(@binding.system.project, user: User.current, scope: 'node_down', issue: @binding.system).render
       @issue = @binding.component
       prepare_architecture_view
       response.headers['Cache-Control'] = 'private, no-store'
