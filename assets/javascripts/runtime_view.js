@@ -25,7 +25,7 @@ export function initializeRuntimeCad() {
     if (!pending) {status.textContent = root.dataset.idleLabel; return;}
     if (pending.status === 'rejected') {status.textContent = pending.reason; status.hidden = false; pending = null; return;}
     if (scene.dataset.ready !== 'true') {status.textContent = root.dataset.waitingLabel; return;}
-    const detail = {values: pending.values, result: {status:'rejected', reason:'CAD viewer unavailable'}};
+    const detail = {values: pending.values, result: {status:'rejected', reason:root.dataset.notReadyLabel}};
     pending = null;
     scene.dispatchEvent(new CustomEvent('architecture:set-values', {detail}));
     status.textContent = detail.result.status === 'applied' ? root.dataset.appliedLabel : detail.result.reason;

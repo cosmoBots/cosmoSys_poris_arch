@@ -7,7 +7,7 @@ module CosmosysPorisArch
     validates :actuation, inclusion: {in: [true, false]}
     validate do
       if binding && command && !(command.cosmosys_item_kind_key == 'poris_cmd' && binding.system_items.exists?(id: command.id))
-        errors.add(:command, 'must belong to the bound PORIS system')
+        errors.add(:command, I18n.t(:error_poris_arch_not_in_system))
       end
     end
   end

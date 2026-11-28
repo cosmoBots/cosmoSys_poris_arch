@@ -18,17 +18,17 @@ module CosmosysPorisArch
         begin
           raise ArgumentError, binding.errors.full_messages.join('; ') unless binding.valid?
           links = binding.parameter_links.includes(:parameter, :dof).to_a
-          raise ArgumentError, 'No parameter mappings configured' if links.empty?
+          raise ArgumentError, I18n.t(:error_poris_arch_no_mappings) if links.empty?
           values = {}
           links.each do |link|
-            raise ArgumentError, 'A mapped item is not visible' unless link.parameter.visible?(@user) && link.dof.visible?(@user)
+            raise ArgumentError, I18n.t(:error_poris_arch_not_visible) unless link.parameter.visible?(@user) && link.dof.visible?(@user)
             raise ArgumentError, link.errors.full_messages.join('; ') unless link.valid?
-            row = state.fetch(link.parameter_id) { raise ArgumentError, "#{link.parameter.csid}: parameter not in runtime" }
+            row = state.fetch(link.parameter_id) { raise ArgumentError, I18n.t(:error_poris_arch_missing_parameter, csid: link.parameter.csid) }
             # Consume the reconciled runtime, never the panel's draft or stale
             # data left in an Unknown row. Unknown means no actuation, not zero.
             next if row['mode_id'].to_s == "unknown:#{link.parameter_id}"
             if values.key?(link.dof.csid)
-              raise ArgumentError, "#{link.dof.csid}: multiple active parameters target this CAD degree of freedom"
+              raise ArgumentError, I18n.t(:error_poris_arch_duplicate_dof, csid: link.dof.csid)
             end
             values[link.dof.csid] = link.converted_value(row)
           end

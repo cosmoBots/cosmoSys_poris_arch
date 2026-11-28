@@ -5,22 +5,24 @@ export function initializeSimulation(createPanel) {
     root.dataset.initialized = 'true';
     const scene = root.querySelector('#arch-cad-controls');
     const status = document.querySelector('[data-simulation-status]');
+    const messages = JSON.parse(root.dataset.messages);
+    const rejected = reason => messages.rejected.replace('%{reason}', () => reason);
     let pending = null;
     const send = (batch, command = false) => {
-      const prefix = command ? 'Comando ejecutado. ' : '';
-      if (scene.dataset.ready !== 'true') { pending = {batch, command}; status.textContent = `${prefix}Configuración confirmada; esperando al visor CAD…`; return; }
-      const detail = {values: batch.values, result: {status: 'rejected', reason: 'CAD viewer not ready'}};
+      const prefix = command ? messages.executed + ' ' : '';
+      if (scene.dataset.ready !== 'true') { pending = {batch, command}; status.textContent = `${prefix}${messages.queued}`; return; }
+      const detail = {values: batch.values, result: {status: 'rejected', reason: messages.not_ready}};
       scene.dispatchEvent(new CustomEvent('architecture:set-values', {detail}));
-      status.textContent = prefix + (detail.result.status === 'applied' ? 'Configuración confirmada reflejada en el CAD.' : `No aplicado: ${detail.result.reason}`);
+      status.textContent = prefix + (detail.result.status === 'applied' ? messages.applied : rejected(detail.result.reason));
     };
     const observer = new MutationObserver(() => {
       if (scene.dataset.ready === 'true') {
         observer.disconnect();
-        status.textContent = 'Visor listo. Configure PORIS y pulse Commit.';
+        status.textContent = messages.ready;
         if (pending) { const {batch, command} = pending; pending = null; send(batch, command); }
       }
     });
-    if (scene.dataset.ready === 'true') status.textContent = 'Visor listo. Configure PORIS y pulse Commit.';
+    if (scene.dataset.ready === 'true') status.textContent = messages.ready;
     else observer.observe(scene, {attributes: true, attributeFilter: ['data-ready']});
     window.addEventListener('pagehide', () => observer.disconnect(), {once: true});
     createPanel('', '#poris-arch-panel', {
@@ -33,10 +35,10 @@ export function initializeSimulation(createPanel) {
         // command-triggered execution batches or unsaved panel drafts.
         const batch = result.observations?.architecture?.find(entry => String(entry.binding_id) === root.dataset.bindingId);
         const command = result.operations?.some(operation => operation.type === 'invoke_command' && operation.accepted);
-        const prefix = command ? 'Comando ejecutado. ' : '';
+        const prefix = command ? messages.executed + ' ' : '';
         pending = null;
-        if (!batch) { status.textContent = `${prefix}Configuración confirmada sin cambios CAD.`; return; }
-        if (batch.status === 'rejected') { status.textContent = `${prefix}No aplicado: ${batch.reason}`; return; }
+        if (!batch) { status.textContent = `${prefix}${messages.no_change}`; return; }
+        if (batch.status === 'rejected') { status.textContent = `${prefix}${rejected(batch.reason)}`; return; }
         send(batch, command);
       }
     });

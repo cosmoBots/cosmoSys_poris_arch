@@ -91,7 +91,7 @@ module CosmosysPorisArch
 
     def resolve_csid(csid)
       matches = Issue.where(project_id: @project.root.self_and_descendants.select(:id), csid: csid).to_a
-      raise ArgumentError, "CSID unavailable or ambiguous: #{csid}" unless matches.one? && matches.first.visible?(User.current)
+      raise ArgumentError, I18n.t(:error_poris_arch_csid, csid: csid) unless matches.one? && matches.first.visible?(User.current)
       matches.first
     end
 

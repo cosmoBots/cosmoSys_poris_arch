@@ -1,6 +1,7 @@
 <div data-poris-runtime-cad-parking hidden>
 <section data-poris-runtime-cad data-binding-id="<%= binding.id %>" data-project-id="<%= project.id %>"
          data-applied-label="<%= l(:text_poris_arch_runtime_applied) %>" data-waiting-label="<%= l(:text_poris_arch_runtime_waiting) %>"
+         data-not-ready-label="<%= l(:label_poris_arch_not_ready) %>"
          data-idle-label="<%= l(:text_poris_arch_runtime_idle) %>"
          <%= 'hidden' unless %w[configuration automated_validation].include?(@project_tab) %>>
   <% if bindings.many? %>

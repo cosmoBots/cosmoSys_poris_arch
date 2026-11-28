@@ -39,13 +39,13 @@ module CosmosysPorisArch
     def valid_mapping
       return unless binding && parameter && dof
       unless parameter.cosmosys_item_kind_key == 'poris_param' && binding.system_items.exists?(id: parameter.id)
-        errors.add(:parameter, 'must belong to the bound PORIS system')
+        errors.add(:parameter, I18n.t(:error_poris_arch_not_in_system))
       end
       unless dof.cosmosys_item_kind_key == 'arch_dof' && binding.component_items.exists?(id: dof.id)
-        errors.add(:dof, 'must belong to the bound component subtree')
+        errors.add(:dof, I18n.t(:error_poris_arch_not_in_component))
       end
       coefficients = [multiplier_before_type_cast, offset_before_type_cast].map { |value| Float(value, exception: false) }
-      errors.add(:base, 'Conversion coefficients must be finite') unless coefficients.all? { |value| value&.finite? }
+      errors.add(:base, I18n.t(:error_poris_arch_coefficients)) unless coefficients.all? { |value| value&.finite? }
     end
   end
 end

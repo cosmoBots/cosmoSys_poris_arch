@@ -29,9 +29,9 @@ module CosmosysPorisArch
 
     def consistent_endpoints
       return unless system && component
-      errors.add(:system, 'must be a PORIS system') unless system.cosmosys_item_kind_key == 'poris_sys'
-      errors.add(:component, 'must be an architectural node with a CAD model') unless component.cosmosys_arch_node? && component.cosmosys_arch_model
-      errors.add(:base, 'Both endpoints must share the same project root') unless system.project.root.id == component.project.root.id
+      errors.add(:system, I18n.t(:error_poris_arch_system_kind)) unless system.cosmosys_item_kind_key == 'poris_sys'
+      errors.add(:component, I18n.t(:error_poris_arch_component_kind)) unless component.cosmosys_arch_node? && component.cosmosys_arch_model
+      errors.add(:base, I18n.t(:error_poris_arch_same_tree)) unless system.project.root.id == component.project.root.id
     end
   end
 end

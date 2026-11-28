@@ -4,20 +4,21 @@
   <%= button_to t(:button_poris_arch_unlink), poris_arch_remove_binding_path(@project, @binding),
         data: {confirm: t(:text_poris_arch_unlink_confirm)}, class: 'icon icon-del' %>
 <% end %>
-<p>Simulación local de esta sesión. Commit refleja la configuración confirmada en el CAD; Command ejecuta el comando PORIS. No modifica el CAD original, los valores predeterminados ni equipos reales.</p>
-<div id="poris-arch-simulation" data-binding-id="<%= @binding.id %>" data-commit-url="<%= commit_project_poris_state_path(@binding.system.project) %>" data-csrf-token="<%= form_authenticity_token %>">
+<p><%= t(:label_poris_arch_simulation) %></p>
+<div id="poris-arch-simulation" data-binding-id="<%= @binding.id %>" data-commit-url="<%= commit_project_poris_state_path(@binding.system.project) %>" data-csrf-token="<%= form_authenticity_token %>"
+     data-messages="<%= %i[executed applied queued not_ready rejected ready no_change].to_h { |key| [key, t("label_poris_arch_#{key}")] }.to_json %>">
   <%= render partial: 'cosmosys_arch/cad_imports/viewer', locals: {poris_simulation: true} %>
 </div>
 <% content_for :sidebar do %>
   <div class="box poris-sidebar-viewer-panel">
     <div id="poris-arch-panel"></div>
-    <p role="status" data-simulation-status>Esperando al visor CAD…</p>
+    <p role="status" data-simulation-status><%= t(:label_poris_arch_waiting) %></p>
   </div>
 <% end %>
 <script type="application/json" id="poris-arch-model"><%= raw json_escape(@model_data.to_json) %></script>
 <script type="application/json" id="poris-arch-state"><%= raw json_escape(@runtime_state.to_json) %></script>
-<h3>Correspondencias</h3>
-<table class="list"><thead><tr><th>Parámetro</th><th>Grado de libertad</th><th>Conversión CAD = m × x + h</th><th></th></tr></thead><tbody>
+<h3><%= t(:label_poris_arch_mappings) %></h3>
+<table class="list"><thead><tr><th><%= t(:label_poris_arch_parameter) %></th><th><%= t(:label_poris_arch_dof) %></th><th><%= t(:label_poris_arch_conversion) %></th><th></th></tr></thead><tbody>
 <% @binding.parameter_links.includes(:parameter, :dof).each do |link| %>
   <% next unless link.parameter.visible?(User.current) && link.dof.visible?(User.current) %>
   <tr id="parameter-link-<%= link.id %>"><td><%= link.parameter.csid %> — <%= link.parameter.subject %></td><td><%= link.dof.csid %> — <%= link.dof.subject %></td><td><%= link.multiplier %> × x + <%= link.offset %></td><td>
@@ -30,28 +31,28 @@
           <%= link_to t(:button_cancel), poris_arch_binding_path(@project, @binding, anchor: "parameter-link-#{link.id}") %>
         <% end %>
       </details>
-      <%= button_to 'Quitar', poris_arch_remove_parameter_path(@project, @binding, link) %>
+      <%= button_to t(:button_delete), poris_arch_remove_parameter_path(@project, @binding, link) %>
     <% end %>
   </td></tr>
 <% end %>
 </tbody></table>
 <% if @binding.editable_by?(User.current) %>
   <%= form_tag poris_arch_binding_path(@project, @binding) do %>
-    <p>La política de ejecución no condiciona este visor: siempre refleja la configuración confirmada al hacer Commit.</p>
-    <p><%= label_tag :trigger, 'Actuar al' %> <%= select_tag :trigger, options_for_select([['Ejecutar comando de actuación', 'command'], ['Hacer commit', 'commit']], @binding.trigger) %> <%= submit_tag 'Guardar política' %></p>
+    <p><%= t(:label_poris_arch_trigger_help) %></p>
+    <p><%= label_tag :trigger, t(:label_poris_arch_trigger) %> <%= select_tag :trigger, options_for_select([[t(:label_poris_arch_on_command), 'command'], [t(:label_poris_arch_on_commit), 'commit']], @binding.trigger) %> <%= submit_tag t(:label_poris_arch_save_trigger) %></p>
   <% end %>
-  <h3>Añadir correspondencia</h3>
+  <h3><%= t(:label_poris_arch_add_mapping) %></h3>
   <%= form_tag poris_arch_parameters_path(@project, @binding) do %>
     <%= render partial: 'parameter_fields', locals: {link: nil} %>
-    <%= submit_tag 'Añadir correspondencia' %>
+    <%= submit_tag t(:label_poris_arch_add_mapping) %>
   <% end %>
-  <h3>Comandos</h3>
-  <p>Por defecto actúan los comandos del sistema y sus subsistemas. Desactivar aquí sólo evita su actuación CAD, no su invocación PORIS.</p>
+  <h3><%= t(:label_poris_arch_commands) %></h3>
+  <p><%= t(:label_poris_arch_commands_help) %></p>
   <% @commands.each do |command| %>
     <%= form_tag poris_arch_command_policy_path(@project, @binding, command) do %>
       <p><%= command.csid %> — <%= command.subject %>
-      <%= select_tag :actuation, options_for_select([['Actuación', '1'], ['Sin actuación CAD', '0']], @binding.command_policies.find_by(command_id: command.id)&.actuation == false ? '0' : '1') %>
-      <%= submit_tag 'Guardar tipo' %></p>
+      <%= select_tag :actuation, options_for_select([[t(:label_poris_arch_actuation), '1'], [t(:label_poris_arch_no_actuation), '0']], @binding.command_policies.find_by(command_id: command.id)&.actuation == false ? '0' : '1') %>
+      <%= submit_tag t(:label_poris_arch_save_type) %></p>
     <% end %>
   <% end %>
 <% end %>
