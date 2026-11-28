@@ -1,6 +1,6 @@
 # cosmoSys PORIS Architecture
 
-Version **0.1.5** (experimental). Optional integration: Architecture and PORIS work
+Version **0.1.6** (experimental). Optional integration: Architecture and PORIS work
 independently without this plugin.
 
 > **EXPERIMENTAL — opt-in:** This plugin is not part of the production core.
@@ -75,8 +75,8 @@ trajectories are not included.
 
 ## Installation and scope
 
-Depends on cosmoSys >=0.2.13, Architecture >=0.1.11 and PORIS
->=0.2.11. Install under `plugins/cosmosys_zzporis_arch` so it loads after
+Depends on cosmoSys >=0.2.16, Architecture >=0.1.12 and PORIS
+>=0.2.13. Install under `plugins/cosmosys_zzporis_arch` so it loads after
 its dependencies; the plugin ID is `cosmosys_poris_arch`.
 After migrating its dependencies, run:
 
