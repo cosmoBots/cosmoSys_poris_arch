@@ -37,3 +37,20 @@ es:
   error_poris_arch_same_tree: "Ambos extremos deben pertenecer al mismo árbol de proyectos"
   error_poris_arch_missing_parameter: "%{csid}: el parámetro no está en la configuración de ejecución"
   error_poris_arch_duplicate_dof: "%{csid}: varios parámetros activos actúan sobre el mismo grado de libertad CAD"
+  activerecord:
+    attributes:
+      cosmosys_poris_arch/binding:
+        system: "Sistema PORIS"
+        system_id: "Sistema PORIS"
+        component: "Componente CAD"
+        component_id: "Componente CAD"
+        trigger: "Actuar al"
+      cosmosys_poris_arch/parameter_link:
+        parameter: "Parámetro PORIS"
+        parameter_id: "Parámetro PORIS"
+        dof: "Grado de libertad"
+        dof_id: "Grado de libertad"
+      cosmosys_poris_arch/command_policy:
+        command: "Comando PORIS"
+        command_id: "Comando PORIS"
+        actuation: "Actuación CAD"

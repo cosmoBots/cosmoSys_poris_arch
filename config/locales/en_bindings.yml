@@ -37,3 +37,20 @@ en:
   error_poris_arch_same_tree: "Both endpoints must share the same project root"
   error_poris_arch_missing_parameter: "%{csid}: parameter not in runtime"
   error_poris_arch_duplicate_dof: "%{csid}: multiple active parameters target this CAD degree of freedom"
+  activerecord:
+    attributes:
+      cosmosys_poris_arch/binding:
+        system: "PORIS system"
+        system_id: "PORIS system"
+        component: "CAD component"
+        component_id: "CAD component"
+        trigger: "Act on"
+      cosmosys_poris_arch/parameter_link:
+        parameter: "PORIS parameter"
+        parameter_id: "PORIS parameter"
+        dof: "Degree of freedom"
+        dof_id: "Degree of freedom"
+      cosmosys_poris_arch/command_policy:
+        command: "PORIS command"
+        command_id: "PORIS command"
+        actuation: "CAD actuation"

@@ -107,7 +107,7 @@ module CosmosysPorisArch
     end
 
     def invalid_binding(error)
-      flash[:error] = error.message
+      flash[:error] = error.is_a?(ActiveRecord::RecordInvalid) ? error.record.errors.full_messages.to_sentence : error.message
       redirect_to(@binding ? poris_arch_binding_path(@project, @binding) : poris_arch_bindings_path(@project))
     end
   end
